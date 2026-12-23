@@ -1,0 +1,139 @@
+/* MagicMirror sets pointer-events: auto on every module, so this has to be more specific */
+.region .module.MMM-CelestialCompass,
+.region .module.MMM-CelestialCompass * {
+    pointer-events: none;
+}
+
+/* Out of the flow, so it takes no room from other fullscreen modules */
+.region .module.MMM-CelestialCompass {
+    margin: 0;
+}
+
+.celestial-compass {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* A point at the center of the icon. Everything else hangs off it */
+.celestial-compass .cc-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    transition:
+        transform var(--cc-move) ease-in-out,
+        opacity var(--cc-move) ease-in-out;
+}
+
+.celestial-compass .cc-pointer {
+    position: absolute;
+    transition: transform var(--cc-move) ease-in-out;
+}
+
+.celestial-compass .cc-jump,
+.celestial-compass .cc-jump .cc-pointer {
+    transition: none;
+}
+
+.celestial-compass .cc-icon {
+    position: absolute;
+    width: var(--cc-icon);
+    height: var(--cc-icon);
+    top: calc(var(--cc-icon) / -2);
+    left: calc(var(--cc-icon) / -2);
+    overflow: visible;
+}
+
+.celestial-compass .cc-pointer svg {
+    position: absolute;
+    width: var(--cc-arrow);
+    height: var(--cc-arrow);
+    top: calc(var(--cc-icon) / -2 - var(--cc-arrow));
+    left: calc(var(--cc-arrow) / -2);
+    overflow: visible;
+}
+
+.celestial-compass .cc-sun {
+    color: #ffc94d;
+}
+
+.celestial-compass .cc-moon {
+    color: #d2e0ff;
+}
+
+.celestial-compass .cc-ahead {
+    fill: currentcolor;
+}
+
+.celestial-compass .cc-behind {
+    display: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Behind the viewer: a turn-around arrow and a smaller icon */
+.celestial-compass .cc-is-behind .cc-ahead {
+    display: none;
+}
+
+.celestial-compass .cc-is-behind .cc-behind {
+    display: inline;
+}
+
+.celestial-compass .cc-is-behind .cc-icon {
+    transform: scale(0.8);
+}
+
+/* The text stays within the edge the indicator is on, clear of other modules */
+.celestial-compass .cc-label {
+    position: absolute;
+    top: calc(var(--cc-icon) / 2 + 1px);
+    left: 0;
+    transform: translateX(-50%);
+    font-size: var(--cc-text);
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.celestial-compass .cc-label-above .cc-label {
+    top: auto;
+    bottom: calc(var(--cc-icon) / 2 + 1px);
+}
+
+.celestial-compass [data-edge="left"] .cc-label {
+    left: calc(var(--cc-icon) / -2 - var(--cc-arrow));
+    transform: none;
+}
+
+.celestial-compass [data-edge="right"] .cc-label {
+    left: auto;
+    right: calc(var(--cc-icon) / -2 - var(--cc-arrow));
+    transform: none;
+}
+
+.celestial-compass .cc-debug {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    color: #7dff9a;
+    font: 14px/1.5 monospace;
+    text-align: left;
+}
+
+.celestial-compass .cc-debug-horizon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #7dff9a;
+    opacity: 0.4;
+}
