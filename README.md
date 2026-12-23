@@ -15,10 +15,11 @@ On the mirror:
 cd ~/MagicMirror/modules
 git clone https://github.com/wlans/MMM-CelestialCompass.git
 cd MMM-CelestialCompass
+npm install --omit=dev
 node scripts/add-to-config.js 39.74 -104.99 135
 ```
 
-There is no `npm install` step: Astronomy Engine comes with the module. The numbers are your latitude, longitude and the direction you face when you look at the mirror. `add-to-config.js` adds the entry below to `config/config.js`. It keeps a backup next to the file, and changes nothing if the edited config doesn't match the original plus this one entry.
+The numbers are your latitude, longitude and the direction you face when you look at the mirror. `add-to-config.js` adds the entry below to `config/config.js`. It keeps a backup next to the file, and changes nothing if the edited config doesn't match the original plus this one entry.
 
 Or do it all from another computer that has this folder. This copies the module over SSH and adds the entry:
 
@@ -96,7 +97,7 @@ debug: true
 | Sun and Moon close together, moved apart | `2027-01-07T15:00` |
 | Summer sunset, behind you | `2026-06-21T20:15` |
 
-Run the automated tests with `npm test`. To update Astronomy Engine, change its version in `package.json`, then run `npm install` and `npm run vendor`.
+Run the automated tests with `npm test`.
 
 ## How positions work
 

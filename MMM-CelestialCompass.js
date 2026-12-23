@@ -1,4 +1,4 @@
-/* global Module, Log, CelestialCompass */
+/* global Module, Log, Astronomy, CelestialCompass */
 
 Module.register("MMM-CelestialCompass", {
     requiresVersion: "2.15.0",
@@ -31,7 +31,7 @@ Module.register("MMM-CelestialCompass", {
 
     getScripts: function () {
         return [
-            this.file("vendor/astronomy.browser.min.js"),
+            this.file("node_modules/astronomy-engine/astronomy.browser.min.js"),
             this.file("lib/projection.js"),
             this.file("lib/bodies.js")
         ];
@@ -51,6 +51,11 @@ Module.register("MMM-CelestialCompass", {
         this.ready = Number.isFinite(latitude) && Math.abs(latitude) <= 90 && Number.isFinite(longitude) && Math.abs(longitude) <= 180 && Number.isFinite(facingAzimuth);
         if (!this.ready) {
             Log.error(`${this.name}: latitude, longitude and facingAzimuth are required, as numbers without quotes.`);
+            return;
+        }
+        if (typeof Astronomy === "undefined") {
+            this.ready = false;
+            Log.error(`${this.name}: Astronomy Engine is missing. Run "npm install" in modules/${this.name}, then restart.`);
             return;
         }
 

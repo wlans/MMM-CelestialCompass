@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const Astronomy = require("../vendor/astronomy.browser.min.js");
+const Astronomy = require("astronomy-engine");
 const bodies = require("../lib/bodies.js");
 
 const home = { latitude: 39.74, longitude: -104.99 };

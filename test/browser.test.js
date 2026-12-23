@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("a plain clone has every script and style, and they work in a page", () => {
+test("every script and style is there after npm install, and they work in a page", () => {
     let definition;
     const page = { Module: { register: (_, module) => (definition = module) } };
     page.window = page;
@@ -17,7 +17,6 @@ test("a plain clone has every script and style, and they work in a page", () => 
     const self = { file: (name) => name };
     for (const file of definition.getStyles.call(self)) assert.ok(read(file));
     for (const file of definition.getScripts.call(self)) {
-        assert.ok(!file.startsWith("node_modules/"), file);
         vm.runInContext(read(file), page);
     }
     const seen = vm.runInContext(
