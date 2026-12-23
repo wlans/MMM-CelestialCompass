@@ -17,9 +17,9 @@ Module.register("MMM-CelestialCompass", {
         showAltitude: true, // "24°"
 
         iconSize: 24,
-        edgePadding: 8, // pixels between the arrows and the edge of the screen
+        edgePadding: 2, // pixels between the arrows and the edge of the screen
         horizonPosition: 0.7, // height of the horizon on the screen, from 0 (top) to 1 (bottom)
-        belowHorizonOpacity: 0.35,
+        belowHorizonOpacity: 0.7,
 
         updateInterval: 60 * 1000,
         animationDuration: 2000,

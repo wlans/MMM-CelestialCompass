@@ -29,8 +29,8 @@ const entryFor = (latitude, longitude, facingAzimuth) => `{
         showDirection: true,
         showAltitude: true,
         iconSize: 24,
-        edgePadding: 8,
-        belowHorizonOpacity: 0.35,
+        edgePadding: 2,
+        belowHorizonOpacity: 0.7,
         updateInterval: 60000,
         animationDuration: 2000,
         debug: false

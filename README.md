@@ -54,9 +54,9 @@ Add the path as a last argument if MagicMirror is not in `~/MagicMirror`. Restar
 | `showDirection` | `true` | Compass direction, like `SW`. |
 | `showAltitude` | `true` | Height above the horizon, like `24°`. |
 | `iconSize` | `24` | Pixels. Arrows and text scale with it. |
-| `edgePadding` | `8` | Pixels between the arrows and the edge of the screen. |
+| `edgePadding` | `2` | Pixels between the arrows and the edge of the screen. |
 | `horizonPosition` | `0.7` | Height of the horizon on the screen, from `0` (top) to `1` (bottom). |
-| `belowHorizonOpacity` | `0.35` | |
+| `belowHorizonOpacity` | `0.7` | |
 | `updateInterval` | `60000` | Milliseconds. |
 | `animationDuration` | `2000` | Milliseconds. |
 | `debug` | `false` | Shows the numbers behind each position, and a line at the horizon. |
@@ -65,7 +65,7 @@ Add the path as a last argument if MagicMirror is not in `~/MagicMirror`. Restar
 
 There is no time zone option because positions depend only on the moment, not on how the clock displays it.
 
-At the default size everything stays within 56 pixels of the edge, inside MagicMirror's normal 60 pixel margin. If your `custom.css` makes that margin smaller, lower `iconSize` or `edgePadding`.
+At the default size everything stays within 50 pixels of the edge, inside MagicMirror's normal 60 pixel margin. If your `custom.css` makes that margin smaller, lower `iconSize` or `edgePadding`.
 
 ## Calibration
 

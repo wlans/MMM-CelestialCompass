@@ -1,6 +1,6 @@
 {
   "name": "mmm-celestialcompass",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "MagicMirror² module that points to where the Sun and Moon really are, around the edge of the mirror",
   "main": "MMM-CelestialCompass.js",
   "license": "MIT",
