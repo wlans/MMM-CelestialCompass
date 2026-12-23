@@ -31,7 +31,7 @@ Module.register("MMM-CelestialCompass", {
 
     getScripts: function () {
         return [
-            this.file("node_modules/astronomy-engine/astronomy.browser.min.js"),
+            this.file("vendor/astronomy.browser.min.js"),
             this.file("lib/projection.js"),
             this.file("lib/bodies.js")
         ];
